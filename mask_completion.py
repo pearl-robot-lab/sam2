@@ -73,7 +73,6 @@ def complete_mask(predictor, mask, video_dir, out_base_path, frame_name):
 
         # add new prompts and instantly get the output on the same frame
         mask = cv2.imread(mask, cv2.IMREAD_GRAYSCALE)
-        #padded_mask = pad_image(mask)
         frame_idx, object_ids, masks = predictor.add_new_mask(state, 0, 0, mask)
 
         # propagate the prompts to get masklets throughout the video
@@ -142,14 +141,6 @@ def main():
                 video_dir = os.path.join(video_folder_path, video)
                 files = os.listdir(video_dir)
                 if ('aff_left.png' in files or 'aff_right.png' in files) and 'inpainting.png' in files:
-                    """
-                    intermediate_dir = os.path.join(video_dir, 'video')
-                    if not os.path.exists(intermediate_dir):
-                        os.makedirs(intermediate_dir)
-                    shutil.copy(os.path.join(video_dir, 'inpainting.png'), os.path.join(intermediate_dir, '1.png'))
-                    shutil.copy(os.path.join(video_dir, 'inpainting.png'), os.path.join(intermediate_dir, '2.png'))
-                    """
-                    #import pdb; pdb.set_trace()
                     aff_left_path = os.path.join(video_dir, 'aff_left.png')
                     aff_right_path = os.path.join(video_dir, 'aff_right.png')
                     img = cv2.imread(os.path.join(video_dir, 'inpainting.png'))
@@ -177,10 +168,6 @@ def main():
                             multimask_output=False
                         )
                         cv2.imwrite(os.path.join(video_dir, 'obj_right.png'), (mask[0]*255).astype(int))
-                    #shutil.rmtree(intermediate_dir)
-                    
-
-
 
     
 if __name__ == '__main__':
